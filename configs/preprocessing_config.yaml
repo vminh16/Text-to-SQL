@@ -1,0 +1,51 @@
+preprocessing_config:
+  version: "2.3"
+  prompt_format_version: "v2.3-production"
+  
+  # Cấu hình Tokenizer của mô hình mục tiêu
+  tokenizer:
+    tokenizer_name: "google/mt5-small"
+    token_estimation_method: "EXACT_TOKENIZER"
+    token_budget: 2048
+
+  # Cấu hình chuẩn hóa văn bản
+  normalization:
+    unicode_form: "NFC"
+    preserve_mathematical_operators: true
+    ambiguity_detection: true
+
+  # Cấu hình Value Grounding (Nạp tĩnh)
+  value_grounding:
+    enabled: true
+    fuzzy_threshold: 0.85
+    ambiguity_margin: 0.20
+    max_safe_values_per_column: 20
+
+  # Cấu hình Schema Linking
+  schema_linking:
+    enabled: true
+    weights:
+      lexical: 0.40
+      char_ngram: 0.30
+      rule: 0.20
+      relation: 0.10
+    threshold_linking: 0.15
+    top_k_tables: 4
+    top_k_columns_per_table: 8
+    always_include_foreign_keys: true
+
+  # Bảo mật và Logging
+  security:
+    mask_pii_in_logs: true
+    log_full_prompt_in_production: false
+    log_raw_question_in_production: false
+    enable_debug_mode: false
+    forbidden_pii_patterns:
+      - "(?:\\+84|0)[35789]\\d{8}" # Số điện thoại Việt Nam
+      - "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}" # Email
+
+  # Bộ nhớ đệm (Cache)
+  cache:
+    enable_vectorizer_cache: true
+    thread_safe: true
+    max_cache_size: 100
